@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freeze the card</title>
+<meta name="claude:search" content="A polished interactive payment card for an invented brand called Gulmohar: satin red with gold foil flower. Hold it and realistic frost grows from your finger until it freezes over; wipe the ice to see through, tap to crack and shatter it, slide over the number to peek, or drag the card to a small card reader with a face to pay. With sound. Card freeze, contactless pay, wallet micro-interactions.">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:only light;--ink:#2a1412}
+*{box-sizing:border-box}
+body{margin:0;height:100vh;height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden;background:#f5c67c;color:var(--ink);font:500 17px/1.3 Urbanist,system-ui,sans-serif}
+.bg{position:fixed;inset:0;pointer-events:none}
+#warm{background:radial-gradient(90% 70% at 50% 38%,#ffedcb,#fbd796 48%,#efb562)}
+#veil{background:#fff6ea;opacity:0}
+#cold{background:radial-gradient(90% 70% at 50% 38%,#f3fafe,#c9e2f1 48%,#8fb9d6);opacity:0}
+#rime{z-index:2;opacity:0;background:radial-gradient(75% 68% at 50% 48%,#fff0 62%,#ffffff70 84%,#ffffffd9)}
+#fit{position:relative;min-height:0}
+#stage{position:absolute;left:50%;top:0;width:0;height:0;transform-origin:0 0}
+#stage>*{position:absolute}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+#reader{left:-115px;top:16px;width:230px;height:150px;overflow:visible;animation:down .9s cubic-bezier(.2,.9,.25,1) both}
+@keyframes down{from{transform:translateY(-190px)}}
+#bill{transition:opacity .16s,transform .3s cubic-bezier(.2,.9,.3,1)}#bill.swap{opacity:0;transform:translateY(7px)}
+#home{left:-150px;top:240px;width:300px;height:190px;perspective:950px}
+.sh{left:-140px;top:404px;width:280px;border-radius:50%;pointer-events:none}
+#sh1{height:46px;background:#6b2d0a42;filter:blur(22px)}#sh2{height:16px;top:418px;background:#4a1a0866;filter:blur(8px)}
+#card{position:absolute;inset:0;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#card:active{cursor:grabbing}
+#home u{position:absolute;inset:0;pointer-events:none;border-radius:17px;background:#7c120f}
+#gl{position:absolute;left:-24px;top:-24px;width:348px;height:252px;transform-origin:174px 119px;pointer-events:none}
+#msg{left:-180px;width:360px;top:450px;text-align:center;margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+footer{position:relative;z-index:4;display:grid;justify-items:center;gap:8px;padding:6px 12px 12px}
+#dock{display:flex;gap:4px;padding:5px;border-radius:20px;background:#ffffff8c;box-shadow:0 1px 0 #ffffffb0 inset,0 10px 30px -12px #5a240a55;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+button{font:inherit;font-weight:600;font-size:16px;line-height:1;height:46px;padding:0 15px;border:0;border-radius:15px;background:none;color:var(--ink);cursor:pointer;touch-action:manipulation;display:flex;align-items:center;gap:8px;transition:background .2s,transform .25s cubic-bezier(.3,1.6,.5,1);-webkit-tap-highlight-color:transparent}
+button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#bF{background:var(--ink);color:#fff}#bS{padding:0 13px}
+@media(hover:hover){button:hover{background:#ffffff90}#bF:hover{background:#43211d}}
+button:active{transform:scale(.95)}button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+small{font-size:13px;text-align:center}
+@media(max-width:400px){button{padding:0 8px;gap:5px;font-size:15px}#bS{padding:0 8px}#dock{gap:2px}}
+@media(prefers-reduced-motion:reduce){#reader{animation:none}}
+</style></head><body>
+<div class="bg" id="warm"></div><div class="bg" id="veil"></div><div class="bg" id="cold"></div>
+<div id="fit"><div id="stage">
+  <svg id="reader" viewBox="0 0 230 150" aria-hidden="true"><defs>
+    <linearGradient id="gb" x2="0" y2="1"><stop stop-color="#fffefb"/><stop offset=".6" stop-color="#f7efe4"/><stop offset="1" stop-color="#e0d1bd"/></linearGradient>
+    <linearGradient id="gs" x2=".3" y2="1"><stop stop-color="#3a2422"/><stop offset="1" stop-color="#170b0b"/></linearGradient>
+    <linearGradient id="gg" x2=".7" y2="1"><stop stop-color="#fff" stop-opacity=".17"/><stop offset=".5" stop-color="#fff" stop-opacity=".03"/><stop offset=".51" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="190%"><feGaussianBlur stdDeviation="9"/></filter><filter id="glow" x="-20%" y="-900%" width="140%" height="1900%"><feGaussianBlur stdDeviation="5"/></filter></defs>
+    <g id="rbody"><rect x="14" y="22" width="202" height="120" rx="30" fill="#6b2d0a" opacity=".3" filter="url(#soft)"/>
+    <rect width="230" height="134" rx="33" fill="#cdbba3"/><rect width="230" height="130" rx="32" fill="url(#gb)"/><rect x="1" y="1" width="228" height="128" rx="31" fill="none" stroke="#fff" stroke-width="1.500"/>
+    <rect x="14" y="14" width="202" height="80" rx="20" fill="url(#gs)"/><rect x="14.500" y="14.500" width="201" height="79" rx="19.500" fill="none" stroke="#000" stroke-opacity=".5"/>
+    <g id="face" fill="none" stroke="#ffd9a0" stroke-width="3.400" stroke-linecap="round"></g>
+    <g id="bill"><text id="what" x="199" y="47" text-anchor="end" fill="#e9c9a4" font-size="14" font-weight="500"></text><text id="cost" x="199" y="75" text-anchor="end" fill="#fff" font-size="27" font-weight="600" letter-spacing="-.5"></text></g>
+    <rect x="14" y="14" width="202" height="80" rx="20" fill="url(#gg)"/>
+    <rect x="60" y="102" width="110" height="4" rx="2" fill="#d5c4ae"/><rect id="led2" x="60" y="102" width="110" height="4" rx="2" filter="url(#glow)" opacity="0"/><rect id="led" x="60" y="102" width="110" height="4" rx="2" opacity="0"/>
+    <g fill="none" stroke="#b39a7c" stroke-width="2.200" stroke-linecap="round"><path d="M111 122q4-3.500 8 0M106.500 118q8.500-7.500 17 0"/></g></g></svg>
+  <div class="sh" id="sh1"></div><div class="sh" id="sh2"></div>
+  <div id="home"><u></u><u></u><u style="background:#a11d17"></u><canvas id="gl" aria-hidden="true"></canvas><div id="card" aria-hidden="true"></div></div>
+  <p id="msg" role="status"></p>
+</div></div>
+<div class="bg" id="rime"></div><canvas id="fx"></canvas>
+<footer><div id="dock">
+  <button id="bF" type="button"><svg viewBox="0 0 20 20"><path d="M10 2v16M3 6l14 8M17 6L3 14M10 5L8 3m2 2l2-2M10 15l-2 2m2-2l2 2"/></svg><span></span></button>
+  <button id="bP" type="button"><svg viewBox="0 0 20 20"><path d="M5 7.500a5 5 0 0 1 0 5M8.500 5a9 9 0 0 1 0 10M12 2.500a13 13 0 0 1 0 15"/></svg>Pay</button>
+  <button id="bN" type="button"><svg viewBox="0 0 20 20"><path d="M1.500 10S4.500 4.500 10 4.500 18.500 10 18.500 10 15.500 15.500 10 15.500 1.500 10 1.500 10z"/><circle cx="10" cy="10" r="2.600"/></svg>Number</button>
+  <button id="bS" type="button"></button></div>
+<small>Gulmohar is an invented brand. Concept demo, nothing is charged.</small></footer>
+<script>
+{
+const $ = id => document.getElementById(id), { sin, cos, PI, min, max, abs, exp, hypot, random, round, floor } = Math, TAU = PI * 2;
+const clamp = (v, a, b) => min(b, max(a, v)), lerp = (a, b, k) => a + (b - a) * k, smooth = v => (v = clamp(v, 0, 1), v * v * (3 - 2 * v)), rnd = (a, b) => a + random() * (b - a);
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, rs = n => '₹' + n.toLocaleString('en-IN');
+const make = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
+const CW = 300, CH = 190, M = 24, TW = 348, TH = 252, Q = 3, HOMEY = 335, REACH = -90;
+
+/* ---------- Sound: all synthesised, with a short room around it ---------- */
+const Sound = {
+  on: true, ac: null,
+  wake() {
+    if (!this.on) return; if (this.ac) { if (this.ac.state === 'suspended') this.ac.resume(); return; }
+    try {
+      const a = this.ac = new AudioContext(), n = a.sampleRate; this.out = a.createGain(); this.out.gain.value = .55; this.out.connect(a.destination);
+      this.noise = a.createBuffer(1, n, n); const d = this.noise.getChannelData(0); for (let i = 0; i < n; i++) d[i] = random() * 2 - 1;
+      const ir = a.createBuffer(2, n * 1.1, n); for (let c = 0; c < 2; c++) { const x = ir.getChannelData(c); for (let i = 0; i < x.length; i++) x[i] = (random() * 2 - 1) * (1 - i / x.length) ** 4; }
+      const v = a.createConvolver(), g = a.createGain(); v.buffer = ir; g.gain.value = .22; v.connect(g); g.connect(this.out); this.room = v;
+    } catch { this.on = false; }
+  },
+  env(node, g, d, t) { const v = this.ac.createGain(), s = this.ac.currentTime + t; v.gain.setValueAtTime(0, s); v.gain.linearRampToValueAtTime(g, s + .003); v.gain.exponentialRampToValueAtTime(.0001, s + d); node.connect(v); v.connect(this.out); v.connect(this.room); return s; },
+  grain(f, g, d, t = 0, q = 1.5) { if (!this.on || !this.ac) return; const b = this.ac.createBufferSource(), h = this.ac.createBiquadFilter(); b.buffer = this.noise; h.type = 'bandpass'; h.frequency.value = f; h.Q.value = q; b.connect(h); const s = this.env(h, g, d, t); b.start(s, random() * .8, d + .05); },
+  ping(f, g, d, t = 0, type = 'sine') { if (!this.on || !this.ac) return; const o = this.ac.createOscillator(); o.type = type; o.frequency.value = f; const s = this.env(o, g, d, t); o.start(s); o.stop(s + d + .05); },
+  crackle(k) { this.grain(rnd(2600, 9500), rnd(.05, .22) * (.4 + k), rnd(.008, .03), 0, 3); if (random() < .1) this.ping(rnd(3800, 7200), .012, .25); },
+  set() { this.ping(1568, .05, 1.4); this.ping(2349, .035, 1.6, .05); this.ping(3136, .02, 1.8, .1); this.grain(7000, .12, .5, 0, .6); },
+  crack(n) { this.grain(1500, .9, .07, 0, .7); this.grain(5200, .6, .16, .01, .8); this.ping(140, .3, .12); for (let i = 0; i < 4 + n * 2; i++) this.ping(rnd(2400, 6800), .03, rnd(.08, .3), rnd(0, .12)); },
+  shatter() { this.grain(900, 1, .16, 0, .5); this.grain(6000, .8, .55, .01, .4); this.ping(95, .5, .22); for (let i = 0; i < 34; i++) this.ping(rnd(1900, 8200), rnd(.015, .05), rnd(.12, .7), random() ** 2 * .75); },
+  paid() { this.ping(784, .16, .55); this.ping(1175, .15, 1.1, .1); this.ping(2350, .03, 1.1, .1); },
+  no() { this.ping(196, .22, .16, 0, 'triangle'); this.ping(155, .24, .3, .15, 'triangle'); this.grain(400, .2, .08); },
+  tick() { this.grain(3400, .1, .018, 0, 4); }, rub() { this.grain(rnd(1200, 2100), .07, .09, 0, .8); }
+};
+try { Sound.on = localStorage.getItem('gulmohar-sound') !== 'off'; } catch {}
+const buzz = ms => { try { if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(ms); } catch {} };
+const soundUI = () => { $('bS').ariaLabel = Sound.on ? 'Turn sound off' : 'Turn sound on'; $('bS').innerHTML = `<svg viewBox="0 0 20 20"><path d="M3 7.500v5h3l4 3.500V4L6 7.500z"/>${Sound.on ? '<path d="M13 7.500a4 4 0 0 1 0 5M15.500 5a7.500 7.500 0 0 1 0 10"/>' : '<path d="M13.500 8l4 4m0-4l-4 4"/>'}</svg>`; };
+$('bS').onclick = () => { Sound.on = !Sound.on; try { localStorage.setItem('gulmohar-sound', Sound.on ? 'on' : 'off'); } catch {} soundUI(); Sound.wake(); if (Sound.on) Sound.paid(); };
+addEventListener('pointerdown', () => Sound.wake(), true); addEventListener('keydown', () => Sound.wake(), true); soundUI();
+
+/* ---------- Card artwork: colour in one texture, gold foil in another ---------- */
+const artBase = make(CW * Q, CH * Q), art = make(CW * Q, CH * Q), foil = make(CW * Q, CH * Q), ag = art.getContext('2d');
+const PETAL = new Path2D('M0 0C-7-24-46-52-34-90c8-20 60-20 68 0C46-52 7-24 0 0z');
+function paint() {
+  const a = artBase.getContext('2d'), f = foil.getContext('2d'); for (const g of [a, f]) g.setTransform(Q, 0, 0, Q, 0, 0);
+  f.fillStyle = '#000'; f.fillRect(0, 0, CW, CH); const base = a.createLinearGradient(0, 0, CW, CH); base.addColorStop(0, '#cf2a1f'); base.addColorStop(.55, '#b81b17'); base.addColorStop(1, '#8f1013'); a.fillStyle = base; a.fillRect(0, 0, CW, CH);
+  for (const g of [a, f]) { g.save(); g.translate(252, 142); g.scale(1.16, 1.16); g.lineCap = 'round'; }
+  f.strokeStyle = f.fillStyle = '#fff';
+  [54, 126, 198, 270, -18].forEach((deg, i) => {
+    const r = deg * PI / 180, pale = i === 4; for (const g of [a, f]) { g.save(); g.rotate(r); }
+    const c = a.createLinearGradient(0, 0, 0, -106); if (pale) { c.addColorStop(0, '#f0b878'); c.addColorStop(.45, '#fbe9c8'); c.addColorStop(1, '#fff7e6'); } else { c.addColorStop(0, '#8d1010'); c.addColorStop(.5, i % 2 ? '#dd3c22' : '#e4482a'); c.addColorStop(1, i % 2 ? '#f2673a' : '#f6793f'); }
+    a.shadowColor = '#5a080a90'; a.shadowBlur = 9 * Q; a.fillStyle = c; a.fill(PETAL); a.shadowBlur = 0;
+    f.globalCompositeOperation = 'destination-out'; f.fill(PETAL); f.globalCompositeOperation = 'destination-over'; f.fillStyle = '#000'; f.fill(PETAL); f.globalCompositeOperation = 'source-over'; f.fillStyle = '#fff';
+    f.save(); f.clip(PETAL); f.lineWidth = .55; f.globalAlpha = pale ? .55 : .8; for (let v = -4; v <= 4; v++) { f.beginPath(); f.moveTo(v * .5, -6); f.bezierCurveTo(v * 2, -36, v * 9, -52, v * 9.500, -104); f.stroke(); } f.restore(); f.globalAlpha = 1; f.lineWidth = 1.100; f.stroke(PETAL);
+    if (pale) { a.fillStyle = '#c22a1c'; for (let k = 0; k < 34; k++) { a.beginPath(); a.arc(sin(k * 2.4) * (4 + k * .72), -26 - k * 2.05, .7 + k % 4 * .5, 0, TAU); a.fill(); } }
+    for (const g of [a, f]) g.restore();
+  });
+  for (let i = 0; i < 9; i++) { const n = -2.75 + i * .29, L = 46 + i % 3 * 5, x = cos(n) * L, y = sin(n) * L; f.lineWidth = 1.300; f.beginPath(); f.moveTo(0, 0); f.quadraticCurveTo(x * .3, y * .85, x, y); f.stroke(); f.beginPath(); f.ellipse(x, y, 3.400, 2, n, 0, TAU); f.fill(); } f.beginPath(); f.arc(0, 0, 5, 0, TAU); f.fill();
+  for (const g of [a, f]) g.restore();
+  f.fillStyle = '#fff'; f.font = '600 25px Urbanist,sans-serif'; f.letterSpacing = '.2px'; f.fillText('gulmohar', 21, 39);
+  f.beginPath(); f.roundRect(22, 56, 37, 28, 6); f.fill(); f.strokeStyle = '#000'; f.lineWidth = .9; f.beginPath(); for (const [x1, y1, x2, y2] of [[22, 66, 34, 66], [22, 74, 34, 74], [47, 66, 59, 66], [47, 74, 59, 74], [34, 56, 34, 84], [47, 56, 47, 84]]) { f.moveTo(x1, y1); f.lineTo(x2, y2); } f.stroke(); f.beginPath(); f.roundRect(36.500, 63, 8, 14, 3); f.stroke();
+  a.fillStyle = '#ffeeda'; a.font = '500 14px Urbanist,sans-serif'; a.fillText('Ira Sample', 22, 167);
+}
+const digits = [...'1234567812345678'].map((ch, i) => ({ ch, x: 27.500 + i * 11.300 + (i >> 2) * 9, until: 0, v: 0, vel: 0 }));
+function paintDigits() {
+  ag.setTransform(1, 0, 0, 1, 0, 0); ag.drawImage(artBase, 0, 0); ag.setTransform(Q, 0, 0, Q, 0, 0); ag.textAlign = 'center'; ag.textBaseline = 'middle'; ag.font = '600 18px Urbanist,sans-serif';
+  for (const d of digits) for (const [col, o] of [['#5d0a0b90', 1], ['#fff3e2', 0]]) { ag.save(); ag.beginPath(); ag.rect(d.x - 7, 101, 14, 23); ag.clip(); ag.fillStyle = col; ag.beginPath(); ag.arc(d.x, 112 - d.v * 20 + o, 2.300, 0, TAU); ag.fill(); if (d.v > .02) ag.fillText(d.ch, d.x, 113 + (1 - d.v) * 20 + o); ag.restore(); }
+}
+
+/* ---------- Frost shape: red = crystals, green = cover, blue = cracks ---------- */
+let seed = null, cracks = [], wipes = [];
+const iceBase = make(TW * 2, TH * 2), ice = make(TW * 2, TH * 2), bg2 = iceBase.getContext('2d'), ig = ice.getContext('2d');
+const blob = (c, a) => { const b = make(64, 64), q = b.getContext('2d'), g = q.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, `rgba(${c},${a})`); g.addColorStop(1, `rgba(${c},0)`); q.fillStyle = g; q.fillRect(0, 0, 64, 64); return b; };
+const GREEN = blob('0,255,0', .5), BLACK = blob('0,0,0', .95), WHITE = blob('255,255,255', .9);
+function plant(x, y) {
+  const R = max(...[[0, 0], [CW, 0], [0, CH], [CW, CH]].map(c => hypot(c[0] - x, c[1] - y))), segs = [], haze = [];
+  const arm = (x, y, a, len, b, d) => {
+    const st = d === 2 ? 4 : 6;
+    for (let i = 0, n = len / st; i < n; i++) {
+      a += rnd(-.085, .085); const x2 = x + cos(a) * st, y2 = y + sin(a) * st, b2 = b + st / R * (d ? 1.25 : 1);
+      if (x2 < -8 || y2 < -8 || x2 > CW + 8 || y2 > CH + 8) return;
+      segs.push([x, y, x2, y2, b, d, 1 - i / n]); x = x2; y = y2; b = b2;
+      if (d < 2 && i % 2 === (d ? 1 : 0)) for (const s of [1, -1]) arm(x, y, a + s * rnd(.9, 1.1), (d ? 11 : lerp(24, 54, min(1, i * st / 120))) * rnd(.55, 1.1) * (1 - .5 * i / n), b, d + 1);
+    }
+  };
+  const n = 9, a0 = random() * TAU; for (let i = 0; i < n; i++) arm(x, y, a0 + i / n * TAU + rnd(-.14, .14), R * 1.05, 0, 0);
+  for (let i = -1; i < 18; i++) for (let j = -1; j < 12; j++) { const hx = i * 18 + rnd(-6, 6), hy = j * 18 + rnd(-6, 6); haze.push([hx, hy, hypot(hx - x, hy - y) / R + rnd(-.05, .08), rnd(20, 34)]); }
+  seed = { x, y, segs, haze, ice: Array.from({ length: 17 }, (_, i) => ({ x: 14 + i * 17 + rnd(-5, 5), l: rnd(4, 20), w: rnd(4, 7) })) };
+}
+function paintIce(p) {
+  const g = bg2; g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.fillStyle = '#000'; g.fillRect(0, 0, TW * 2, TH * 2); if (!seed || p <= 0) return;
+  g.setTransform(2, 0, 0, 2, M * 2, M * 2); g.globalCompositeOperation = 'lighter'; const g0 = smooth((p - .68) / .32);
+  if (g0) for (const i of seed.ice) { const l = i.l * g0; g.fillStyle = '#0f0'; g.beginPath(); g.moveTo(i.x - i.w - 1, CH - 1); g.quadraticCurveTo(i.x - 1.200, CH + 2, i.x - .8, CH + l); g.arc(i.x, CH + l, .9, PI, 0, true); g.quadraticCurveTo(i.x + 1.200, CH + 2, i.x + i.w + 1, CH - 1); g.fill(); g.strokeStyle = 'rgba(255,0,0,.7)'; g.lineWidth = 1.500; g.beginPath(); g.moveTo(i.x - 1, CH); g.lineTo(i.x - .2, CH + l * .8); g.stroke(); }
+  g.save(); g.beginPath(); g.roundRect(-1, -1, CW + 2, CH + 2, 18); g.clip();
+  for (const h of seed.haze) { const a = clamp((p * 1.14 - h[2]) / .14, 0, 1); if (a > 0) { g.globalAlpha = a; g.drawImage(GREEN, h[0] - h[3], h[1] - h[3], h[3] * 2, h[3] * 2); } } g.globalAlpha = 1; g.lineCap = 'round';
+  for (const [d, w, al] of [[2, 1.500, .3], [2, .6, .5], [1, 2.400, .28], [1, .9, .6], [0, 5, .22], [0, 2, .8]]) { g.beginPath(); for (const s of seed.segs) if (s[5] === d && s[4] < p * 1.12) { g.moveTo(s[0], s[1]); g.lineTo(s[2], s[3]); } g.strokeStyle = `rgba(255,0,0,${al})`; g.lineWidth = w; g.stroke(); }
+  if (g0) for (const [w, al] of [[13, .16], [8, .22], [3.500, .5]]) { g.strokeStyle = `rgba(255,40,0,${al * g0})`; g.lineWidth = w; g.beginPath(); g.roundRect(0, 0, CW, CH, 17); g.stroke(); }
+  for (const c of cracks) for (const [w, al] of [[3, .35], [1.300, .9]]) { g.strokeStyle = `rgba(0,0,255,${al})`; g.lineWidth = w; g.beginPath(); for (const l of c) l.forEach((q, i) => g[i ? 'lineTo' : 'moveTo'](q[0], q[1])); g.stroke(); }
+  g.restore();
+}
+function composeIce() { // wiped streaks stay clear for a moment, then mist over
+  ig.setTransform(1, 0, 0, 1, 0, 0); ig.globalAlpha = 1; ig.drawImage(iceBase, 0, 0); ig.setTransform(2, 0, 0, 2, M * 2, M * 2);
+  for (const w of wipes) { ig.globalAlpha = clamp(1.150 - (now - w.t) / 3.2, 0, 1); ig.drawImage(BLACK, w.x - 25, w.y - 25, 50, 50); }
+}
+
+/* ---------- Surface shader ---------- */
+const VS = '#version 300 es\nin vec2 p;out vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5)*vec2(348.,252.)-24.;gl_Position=vec4(p,0.,1.);}';
+const FS = `#version 300 es
+precision highp float;in vec2 v;out vec4 o;uniform sampler2D A,F,I;uniform vec2 L;uniform float T,W,Wc,Sw,Only,Px;
+float box(vec2 p){vec2 q=abs(p-vec2(150.,95.))-vec2(150.,95.)+17.;return length(max(q,0.))+min(max(q.x,q.y),0.)-17.;}
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float nz(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
+vec3 at(vec2 p){return texture(I,(p+24.)/vec2(348.,252.)).rgb;}
+float ht(vec2 p){vec3 c=at(p);return c.r*.9-c.b*1.3+c.g*(.45*nz(p*.11)+.16*nz(p*.45));}
+float gold(vec2 p){return texture(F,p/vec2(300.,190.)).r;}
+void main(){
+  float d=box(v),in_=smoothstep(Px,-Px,d);vec3 t=at(v);float c=clamp(t.g*1.05,0.,1.);
+  vec2 n=vec2(ht(v+vec2(.8,0))-ht(v-vec2(.8,0)),ht(v+vec2(0,.8))-ht(v-vec2(0,.8)));
+  vec2 p=v+n*13.*c;vec2 uv=clamp(p/vec2(300.,190.),.002,.998);
+  vec3 col=textureLod(A,uv,c*3.6).rgb;
+  // satin: a soft band of light that slides as the card tilts
+  float s=dot(v/300.-vec2(.5,.32),vec2(.86,.5));float band=exp(-pow((s-L.x*.55+L.y*.2-.06)/.2,2.));
+  col*=.93+.12*(1.-v.y/190.);col+=vec3(1.,.62,.45)*band*.15+(nz(v*vec2(3.2,3.2))-.5)*.018;
+  // foil: pressed in, with its own metallic ramp
+  float f=textureLod(F,uv,c*2.6).r;vec2 fg=vec2(gold(v+vec2(.45,0))-gold(v-vec2(.45,0)),gold(v+vec2(0,.45))-gold(v-vec2(0,.45)));
+  float r=dot(v,vec2(.011,.017))+L.x*1.5+L.y*.9;float m=.5+.5*sin(r*3.1+nz(v*.03)*1.6);
+  vec3 g=mix(vec3(.66,.41,.18),vec3(1.,.86,.58),m)+vec3(1.,.95,.8)*pow(m,9.)*.42;
+  col=mix(col,g,f*.94);col-=dot(fg,vec2(-.5,-.8)-L*.5)*.16*(1.-c);
+  // rim light on the edge
+  vec2 e=normalize(vec2(box(v+vec2(.5,0))-box(v-vec2(.5,0)),box(v+vec2(0,.5))-box(v-vec2(0,.5)))+1e-4);
+  float rim=smoothstep(-2.2,-.4,d);col+=rim*(.28*max(0.,dot(e,normalize(vec2(-.4,-.9)+L)))-.1*max(0.,dot(e,vec2(.3,.9))));
+  // payment: a ring of light runs down the card and lights the foil
+  float q=exp(-pow((length((v-vec2(150.,-20.))*vec2(.8,1.))-W*300.)/24.,2.))*Wc;col+=q*(vec3(1.,.72,.42)*.32+f*vec3(1.,.9,.7)*.7);
+  // ice
+  vec3 N=normalize(vec3(-n*2.6,1.));vec3 Hv=normalize(vec3(-.42+L.x*.9,-.62+L.y*.8,1.15));
+  float sp=pow(max(dot(N,Hv),0.),42.)*c,sp2=pow(max(dot(N,normalize(vec3(.55-L.x*.7,.5,1.))),0.),18.)*c;
+  vec3 deep=mix(vec3(.60,.78,.90),vec3(.86,.94,.985),clamp(nz(v*.035)*.7+.35*N.y+.2,0.,1.));
+  float lum=dot(col,vec3(.35,.5,.15));col=mix(col,mix(col,vec3(.62,.80,.92)*(.42+lum*.72),.42),c);
+  float a=c*(.40+.42*t.r+.16*nz(v*.06));vec3 li=mix(deep,vec3(.97,.99,1.),t.r*.8);
+  float gl=hash(floor(v*1.15));float tw=step(.982,gl)*pow(.5+.5*sin(gl*900.+L.x*8.+L.y*6.+T*1.1),14.)*c*smoothstep(.62,.1,length(fract(v*1.15)-.5));
+  float swp=exp(-pow((dot(v,vec2(.83,.55))-Sw*460.+40.)/20.,2.))*c*step(.001,Sw);
+  vec3 lift=vec3(.95,.985,1.)*(sp*.5+tw*1.3+swp*.55)+vec3(.5,.72,.9)*sp2*.16;
+  float ck=t.b;li=mix(li,vec3(.13,.31,.48),ck*.85);a=max(a,ck*.8*c);float ce=at(v+vec2(1.1,1.3)).b*(1.-ck);
+  float front=c*(1.-c)*4.;lift+=vec3(1.)*ce*.4*c;lift+=vec3(.75,.9,1.)*front*.1;
+  vec3 res=mix(col,li,a)+lift;float al=in_;
+  if(Only>.5){al=in_*clamp(a*1.05+.12*c+dot(lift,vec3(.4)),0.,1.);res=li+lift;}
+  float out_=(1.-in_)*smoothstep(.25,.7,t.g);vec3 ic=mix(vec3(.72,.86,.95),vec3(1.),clamp(t.r*.9+sp,0.,1.));
+  res=mix(res,ic,out_);al=max(al,out_*.86);
+  o=vec4(clamp(res,0.,1.)*al,al);
+}`;
+const cv = $('gl'); let gl = null, U = {}, texs = {};
+function initGL() {
+  gl = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false }); if (!gl) return;
+  const P = gl.createProgram(); for (const [k, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) { const h = gl.createShader(k); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(h)); gl.attachShader(P, h); }
+  gl.linkProgram(P); if (!gl.getProgramParameter(P, gl.LINK_STATUS)) { gl = null; return; } gl.useProgram(P);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); const l = gl.getAttribLocation(P, 'p'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
+  for (const u of ['A', 'F', 'I', 'L', 'T', 'W', 'Wc', 'Sw', 'Only', 'Px']) U[u] = gl.getUniformLocation(P, u);
+  ['A', 'F', 'I'].forEach((k, i) => { texs[k] = [gl.createTexture(), i]; gl.uniform1i(U[k], i); gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, texs[k][0]); for (const w of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, w, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, k === 'I' ? gl.LINEAR : gl.LINEAR_MIPMAP_LINEAR); });
+}
+function upload(k, src) { if (!gl) return; gl.activeTexture(gl.TEXTURE0 + texs[k][1]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src); if (k !== 'I') gl.generateMipmap(gl.TEXTURE_2D); }
+cv.addEventListener('webglcontextlost', e => e.preventDefault()); cv.addEventListener('webglcontextrestored', () => { initGL(); upload('F', foil); artDirty = iceDirty = true; });
+function render(only = 0) {
+  if (!gl) return flat(only); gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(U.L, tilt.x + card.vx * .0004, tilt.y + card.vy * .0005); gl.uniform1f(U.T, now); const w = (now - waveT) / .75; gl.uniform1f(U.W, clamp(w, 0, 1.2)); gl.uniform1f(U.Wc, w < 1.2 ? 1 - smooth(w / 1.2) : 0);
+  const s = (now - sweepT) / .8; gl.uniform1f(U.Sw, s > 0 && s < 1.15 ? s : 0); gl.uniform1f(U.Only, only); gl.uniform1f(U.Px, .5 * TW / cv.width + .15); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+function flat(only) { // no WebGL: plain artwork with a white frost over it
+  const q = cv.getContext('2d'); if (!q) return; const k = cv.width / TW; q.setTransform(k, 0, 0, k, 0, 0); q.clearRect(0, 0, TW, TH); q.save(); q.beginPath(); q.roundRect(M, M, CW, CH, 17); q.clip(); if (!only) q.drawImage(art, M, M, CW, CH); q.globalAlpha = p * .75; q.fillStyle = '#dcecf6'; q.fillRect(0, 0, TW, TH); q.restore();
+}
+
+/* ---------- State ---------- */
+let now = 0, S = 1, D = 1, OX = 0, OY = 0, p = 0, frozen = false, growing = false, auto = false, hits = 0, artDirty = true, iceDirty = true, jobs = [], balance = 4820, waveT = -9, sweepT = -9, used = false;
+const card = { x: 0, y: calm ? 0 : 330, r: calm ? 0 : .16, vx: 0, vy: 0, vr: 0, tx: 0, ty: 0, dip: 0, vd: 0 }, tilt = { x: 0, y: 0, tx: 0, ty: 0 };
+let press = null, wasNear = false, reader = { mood: 'idle', shake: -9, hop: -9, ex: 0, ey: 0 }, waves = [], shards = [], motes = [];
+const SHOP = [['chai', 20], ['masala dosa', 90], ['paperback', 350], ['auto ride', 140]]; let item = 0;
+const later = (s, fn) => jobs.push({ t: now + s, fn });
+const say = t => { const m = $('msg'); if (m.textContent === t) return; m.textContent = t; if (!calm) m.animate([{ opacity: 0, transform: 'translateY(6px)', filter: 'blur(4px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' }); };
+const HINT = () => frozen ? `Frozen. Tap ${['three times', 'twice more', 'once more'][hits]} to break the ice` : 'Hold the card to freeze it';
+const show = (a, b) => { $('bill').classList.add('swap'); later(.17, () => { $('what').textContent = a; $('cost').textContent = b; $('bill').classList.remove('swap'); }); };
+const setBill = () => show(SHOP[item][0], rs(SHOP[item][1]));
+const buttons = () => { $('bF').lastElementChild.textContent = frozen ? 'Break' : 'Freeze'; $('bF').ariaLabel = frozen ? 'Break the ice' : 'Freeze the card'; };
+
+function freeze() {
+  frozen = true; growing = false; p = 1; hits = 0; cracks = []; wipes = []; iceDirty = true; sweepT = now; card.vd = -1.3; card.vr = .3; digits.forEach(d => d.until = 0); buttons(); say(HINT()); Sound.set(); buzz(18);
+  for (let i = 0; i < 26; i++) { const a = random() * TAU; motes.push({ x: cos(a) * 150, y: HOMEY + sin(a) * 95, vx: cos(a) * rnd(15, 80), vy: sin(a) * rnd(15, 80), t: now, l: rnd(.6, 1.3), r: rnd(1.500, 6), g: 30, soft: 1 }); }
+}
+function crack(x, y) {
+  if (!frozen) return; hits++; used = true; const lines = [], n = 7, a0 = random() * TAU, rays = [];
+  for (let i = 0; i < n; i++) { let a = a0 + i / n * TAU + rnd(-.25, .25), q = [[x, y]], X = x, Y = y; const L = [70, 130, 400][hits - 1] * rnd(.7, 1.2); for (let d = 0; d < L; d += 14) { a += rnd(-.42, .42); X += cos(a) * 14; Y += sin(a) * 14; q.push([X, Y]); if (random() < .14) { const b = a + (random() < .5 ? 1 : -1) * rnd(.5, .9), l = rnd(10, 30); lines.push([[X, Y], [X + cos(b) * l * .5, Y + sin(b) * l * .5], [X + cos(b + .2) * l, Y + sin(b + .2) * l]]); } } rays.push(q); lines.push(q); }
+  for (let i = 0; i < n; i++) for (const s of [2, 4]) if (random() < .6) { const a = rays[i][s], b = rays[(i + 1) % n][s]; if (a && b) lines.push([a, [(a[0] + b[0]) / 2 + rnd(-4, 4), (a[1] + b[1]) / 2 + rnd(-4, 4)], b]); }
+  cracks.push(lines); iceDirty = true; card.vd = -2.3; card.vr += (x / CW - .5) * 2; card.vy += 60; buzz(hits < 3 ? 14 : [22, 30, 30]);
+  for (let i = 0; i < 16; i++) motes.push({ x: card.x + x - 150, y: HOMEY + card.y + y - 95, vx: rnd(-130, 130), vy: rnd(-200, -20), t: now, l: rnd(.4, .8), r: rnd(1, 3.200), g: 700 });
+  if (hits >= 3) shatter(x, y); else { Sound.crack(hits); say(HINT()); }
+}
+function shatter(x, y) {
+  Sound.shatter(); paintIce(1); composeIce(); upload('I', ice); render(1); const snap = make(cv.width, cv.height); snap.getContext('2d').drawImage(cv, 0, 0);
+  const pts = Array.from({ length: 44 }, (_, i) => { const a = random() * TAU, r = i < 20 ? rnd(6, 70) : rnd(60, 300); return [clamp(x + cos(a) * r, 0, CW) + rnd(-9, 9), clamp(y + sin(a) * r, 0, CH) + rnd(-9, 9)]; });
+  if (!calm) for (const a of pts) { // Voronoi cell: clip the card by the bisector with every other point
+    let poly = [[-1, -1], [CW + 1, -1], [CW + 1, CH + 22], [-1, CH + 22]];
+    for (const b of pts) { if (a === b) continue; const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, nx = b[0] - a[0], ny = b[1] - a[1], side = q => (q[0] - mx) * nx + (q[1] - my) * ny, out = [];
+      poly.forEach((q, i) => { const r = poly[(i + 1) % poly.length], s = side(q), t = side(r); if (s <= 0) out.push(q); if (s * t < 0) { const k = s / (s - t); out.push([lerp(q[0], r[0], k), lerp(q[1], r[1], k)]); } }); poly = out; if (!poly.length) break; }
+    if (poly.length < 3) continue; const c = poly.reduce((s, q) => [s[0] + q[0] / poly.length, s[1] + q[1] / poly.length], [0, 0]), d = hypot(c[0] - x, c[1] - y) || 1, f = 250 * exp(-d / 120) + 35;
+    shards.push({ poly: poly.map(q => [q[0] - c[0], q[1] - c[1]]), c, snap, x: card.x + c[0] - 150, y: HOMEY + card.y + c[1] - 95, vx: (c[0] - x) / d * f + rnd(-25, 25), vy: (c[1] - y) / d * f - rnd(50, 190), r: card.r, vr: rnd(-4, 4), f: 0, vf: rnd(-9, 9), z: rnd(.9, 1.250) });
+  }
+  for (let i = 0; i < 34; i++) { const a = random() * TAU; motes.push({ x: card.x + x - 150 + cos(a) * 20, y: HOMEY + card.y + y - 95 + sin(a) * 20, vx: cos(a) * rnd(30, 300), vy: sin(a) * rnd(30, 260) - 60, t: now, l: rnd(.5, 1.1), r: rnd(1, 2.600), g: 600 }); }
+  frozen = false; p = 0; cracks = []; wipes = []; seed = null; hits = 0; iceDirty = true; card.vd = 1.6; waveT = now; buttons(); say('Free again'); reader.hop = now; later(1.9, () => !frozen && !growing && !auto && reader.mood === 'idle' && say(HINT()));
+}
+
+/* ---------- Paying ---------- */
+function touchReader() {
+  waves.push({ t: now, no: frozen }); card.vd = -1.6; used = true;
+  if (frozen) { reader.mood = 'no'; reader.shake = now; say('Declined. The card is frozen'); Sound.no(); buzz([20, 60, 30]); card.vy += 260; for (let i = 0; i < 12; i++) motes.push({ x: rnd(-90, 90), y: 158, vx: rnd(-60, 60), vy: rnd(-20, 60), t: now, l: 1, r: rnd(1, 3), g: 600 }); later(1.7, () => { reader.mood = 'idle'; if (frozen) say(HINT()); }); return; }
+  const [n, c] = SHOP[item]; if (c > balance) balance = 4820; const from = balance; balance -= c; reader.mood = 'yes'; reader.hop = now; waveT = now; Sound.paid(); buzz(12); show('thank you', 'Paid');
+  say(`Paid for your ${n}. ${rs(from)} left`); for (let i = 1; i <= 12; i++) later(.25 + i * .035, () => { $('msg').textContent = `Paid for your ${n}. ${rs(round(lerp(from, balance, smooth(i / 12))))} left`; });
+  if (!calm) for (let i = 0; i < 12; i++) motes.push({ x: rnd(-100, 100), y: rnd(20, 120), vx: rnd(-46, 46), vy: rnd(-130, -30), t: now, l: rnd(2.2, 3.4), r: rnd(.09, .16), g: 95, petal: i % 4 ? '#e8492b' : '#fff0d2', a: random() * TAU, w: rnd(-2.500, 2.500) });
+  later(2, () => { item = (item + 1) % SHOP.length; reader.mood = 'idle'; setBill(); }); later(3.6, () => { if (!frozen && !growing && !auto && reader.mood === 'idle') say(HINT()); });
+}
+
+/* ---------- Touch: hold freezes, tap cracks, slide peeks or wipes, drag up pays ---------- */
+// each layer carries its own 3D pose: nesting them makes browsers draw the card at low resolution
+const LAYERS = [...document.querySelectorAll('#home u')];
+const C = $('card'), at = e => ({ x: (e.clientX - OX) / S, y: (e.clientY - OY) / S }), local = q => ({ x: q.x - card.x + 150, y: q.y - card.y - 240 });
+const peek = l => { if (p > .15 && !frozen || l.y < 86 || l.y > 138) return; for (const d of digits) if (abs(d.x - l.x) < 24) { if (d.until < now) Sound.tick(); d.until = now + 1.5; } };
+let rubT = 0;
+const wipe = l => { const w = wipes.at(-1); if (w && hypot(w.x - l.x, w.y - l.y) < 5) return; const n = w && now - w.t < .15 ? min(8, floor(hypot(w.x - l.x, w.y - l.y) / 8)) : 0; for (let i = 1; i <= n; i++) wipes.push({ x: lerp(w.x, l.x, i / (n + 1)), y: lerp(w.y, l.y, i / (n + 1)), t: now }); wipes.push({ ...l, t: now }); if (now - rubT > .05) { rubT = now; Sound.rub(); } for (const d of digits) if (abs(l.y - 112) < 26 && abs(d.x - l.x) < 20) d.until = now + 2.2; };
+C.onpointerdown = e => { if (e.button || press) return; C.setPointerCapture(e.pointerId); const q = at(e), l = local(q); press = { ...q, l, cx: card.x, cy: card.y, t: now, mode: '' }; tilt.tx = clamp(l.x / 150 - 1, -1, 1); tilt.ty = clamp(l.y / 95 - 1, -1, 1); if (!frozen) peek(l); };
+C.onpointermove = e => {
+  const q = at(e), l = local(q); if (e.pointerType === 'mouse' || press) { tilt.tx = clamp(l.x / 150 - 1, -1, 1); tilt.ty = clamp(l.y / 95 - 1, -1, 1); }
+  if (!press) { if (!frozen) peek(l); return; } if (press.froze && !press.mode) return;
+  const dx = q.x - press.x, dy = q.y - press.y;
+  if (!press.mode && hypot(dx, dy) > 9) { const flat = abs(dx) > abs(dy) * 1.2; press.mode = frozen && flat ? 'wipe' : !frozen && flat && press.l.y > 84 && press.l.y < 140 && press.l.x < 236 ? 'peek' : 'drag'; growing = false; used = true; if (press.mode === 'wipe') say('Wiping the frost'); }
+  if (press.mode === 'peek') peek({ x: l.x, y: 110 }); if (press.mode === 'wipe') wipe(l);
+  if (press.mode === 'drag') { card.tx = press.cx + dx * .8; card.ty = press.cy + (dy < 0 ? max(dy, -140) : dy * .35); }
+};
+C.onpointerup = () => { if (press && !press.mode && frozen && !press.froze && now - press.t < .45) crack(clamp(press.l.x, 0, CW), clamp(press.l.y, 0, CH)); letGo(); };
+C.onpointercancel = () => letGo(); C.onpointerleave = () => { if (!press) tilt.tx = tilt.ty = 0; }; C.oncontextmenu = e => e.preventDefault();
+function letGo() { const m = press?.mode; press = null; growing = false; card.tx = card.ty = 0; tilt.tx = tilt.ty = 0; if (!frozen && p > 0 && !auto || m === 'wipe') say(HINT()); }
+$('bF').onclick = () => { if (press) return; used = true; if (frozen) crack(rnd(60, 240), rnd(45, 145)); else if (!auto && p < .05) { plant(rnd(60, 240), rnd(50, 140)); auto = true; say('Freezing'); } };
+$('bP').onclick = () => { if (press || reader.mood !== 'idle' || card.ty || auto) return; card.ty = REACH - 12; tilt.ty = -.7; later(.8, () => { if (!press) { card.ty = 0; tilt.ty = 0; } }); };
+$('bN').onclick = () => { if (press || auto) return; used = true; if (frozen) { for (let i = 0; i < 34; i++) later(i * .013, () => frozen && wipe({ x: 14 + i * 6.600, y: 112 + sin(i * .6) * 4 })); return; } digits.forEach((d, i) => later(i * .035, () => { d.until = now + 2.4; Sound.tick(); })); };
+
+/* ---------- Reader face ---------- */
+const FACE = { idle: 'M58 70h9', near: 'M57 69q5.500 5 11 0', yes: 'M51 65q11.500 14 23 0', no: 'M55 73q7.500-7 15 0' }; let faceKey = '';
+function face(near) {
+  const m = reader.mood === 'idle' ? (near > .25 ? 'near' : 'idle') : reader.mood, bl = now % 4.1 < .12, ex = round(reader.ex * 4) / 4, ey = round(reader.ey * 4) / 4, key = [m, bl, ex, ey].join(); if (key === faceKey) return; faceKey = key;
+  $('face').innerHTML = [48, 77].map(x => m === 'yes' ? `<path d="M${x - 5.500} 51q5.500-8 11 0"/>` : m === 'no' ? `<path d="M${x - 3.500} 44l7 7m0-7l-7 7"/>` : bl ? `<path d="M${x - 4} 48h8"/>` : `<rect x="${x + ex - 3}" y="${42 + ey}" width="6" height="11" rx="3" fill="#ffd9a0" stroke="none"/>`).join('') + `<path d="${FACE[m]}"/>`;
+}
+
+/* ---------- Loop ---------- */
+const fx = $('fx'), g = fx.getContext('2d');
+function size() {
+  D = min(3, devicePixelRatio || 1); const b = $('fit').getBoundingClientRect(); S = min(b.width / 356, b.height / 486, 1.7); OX = b.left + b.width / 2; OY = b.top + max(0, (b.height - 486 * S) / 2);
+  $('stage').style.transform = `translateY(${OY - b.top}px) scale(${S})`; fx.width = round(innerWidth * D); fx.height = round(innerHeight * D); const k = min(4, max(2, S * D)) * detail; cv.width = round(TW * k); cv.height = round(TH * k);
+}
+let detail = 1, slow = 0; // render detail drops if a device cannot keep up
+let last = performance.now(), cold = 0, shiver = 0, crk = 0, ledK = 0;
+function tick(t) {
+  slow = clamp(slow + (t - last > 26 && t - last < 400 ? 1 : -.5), 0, 40); if (slow >= 40 && detail > .5) { detail *= .75; slow = 0; size(); }
+  const dt = clamp((t - last) / 1000, 0, .05); last = t; now += dt; const due = jobs.filter(j => j.t <= now); jobs = jobs.filter(j => j.t > now); due.forEach(j => j.fn());
+  // Holding still grows the frost; letting go early melts it back
+  if (press && !press.mode && !frozen && !press.froze && now - press.t > .2) { if (!growing) { if (p < .02) plant(clamp(press.l.x, 0, CW), clamp(press.l.y, 0, CH)); growing = used = true; say('Keep holding'); } }
+  const was = p, grow = growing || auto; if (!frozen) { p = clamp(p + (grow ? dt / 1.5 : -dt / .55), 0, 1); if (p >= 1) { auto = false; if (press) press.froze = true; freeze(); } } if (p !== was) iceDirty = true;
+  if (grow && p < 1) { crk += dt * (22 + 50 * p); while (crk > 1) { crk--; Sound.crackle(p); } }
+  if (iceDirty) paintIce(smooth(p) * .35 + p * .65);
+  const wn = wipes.length; if (wn) wipes = wipes.filter(w => now - w.t < 3.7); if (iceDirty || wn) { composeIce(); upload('I', ice); } iceDirty = false;
+  for (const d of digits) { const to = d.until > now ? 1 : 0; if (d.v !== to || d.vel) { artDirty = true; for (let s = dt; s > 0; s -= .006) { const h = min(s, .006); d.vel += (520 * (to - d.v) - 30 * d.vel) * h; d.v += d.vel * h; } if (abs(d.v - to) < .002 && abs(d.vel) < .02) { d.v = to; d.vel = 0; } } }
+  if (artDirty) { paintDigits(); upload('A', art); artDirty = false; }
+
+  cold += ((frozen ? 1 : p * .85) - cold) * (1 - exp(-6 * dt)); const w = smooth(cold); $('cold').style.opacity = smooth((w - .3) / .7); $('veil').style.opacity = w * .9; $('rime').style.opacity = smooth((cold - .45) / .55);
+
+  // Card: heavier when it is carrying ice
+  if (frozen && !press && now > shiver + .4) shiver = now + rnd(2.2, 3.6);
+  const sh = frozen && !press && now > shiver && now < shiver + .4 ? sin(now * 95) * 1.4 * sin((now - shiver) / .4 * PI) : grow ? sin(now * 80) * p * .8 : 0, kk = frozen ? 190 : 260;
+  for (let s = dt; s > 0; s -= .006) { const h = min(s, .006), f = (a, v, to, K, B) => { card[v] += (K * (to - card[a]) - B * card[v]) * h; card[a] += card[v] * h; }; f('x', 'vx', card.tx, kk, 23); f('y', 'vy', card.ty, now < 1.2 ? 90 : kk, now < 1.2 ? 15 : 23); f('r', 'vr', clamp(card.vx * .00025, -.12, .12), 220, 14); f('dip', 'vd', grow ? -.035 * p : press && !press.mode ? -.012 : 0, 300, 16); }
+  const e = 1 - exp(-10 * dt); tilt.x += (tilt.tx - tilt.x) * e; tilt.y += (tilt.ty - tilt.y) * e; const idle = calm || press ? 0 : 1 - cold;
+  const pose = `translate(${card.x + (calm ? 0 : sh)}px,${card.y + sin(now * 1.1) * 1.6 * idle}px) rotateX(${-tilt.y * 9 + clamp(card.vy * .02, -13, 13) + sin(now * .8) * .8 * idle}deg) rotateY(${tilt.x * 12 + sin(now * .6) * 1.5 * idle}deg) rotate(${card.r}rad) scale(${1 + card.dip})`; C.style.transform = cv.style.transform = pose; LAYERS.forEach((u, i) => { u.style.transform = `${pose} translateZ(${[-4, -2.7, -1.4][i]}px)`; });
+  const up = clamp(-card.y / 100, 0, 1); $('sh1').style.transform = `translate(${card.x}px,${max(0, card.y) + up * 8}px) scale(${1 - up * .08},${1 + up * .5})`; $('sh1').style.opacity = 1 - up * .35; $('sh2').style.transform = `translate(${card.x}px,${max(0, card.y)}px) scaleX(${.97 - up * .2})`; $('sh2').style.opacity = 1 - up;
+  render();
+
+  // Reader notices the card coming, its light bar fills, then contact
+  const near = clamp(card.y / REACH, 0, 1); if (near >= 1 && abs(card.x) < 120 && !wasNear && reader.mood === 'idle') { wasNear = true; touchReader(); } if (near < .6) wasNear = false;
+  const lit = reader.mood === 'idle' ? near : 1; ledK += (lit - ledK) * (1 - exp(-16 * dt)); const lc = reader.mood === 'yes' ? '#2bb673' : reader.mood === 'no' ? '#e5382c' : '#ff9f2e'; for (const [id, o] of [['led', 1], ['led2', .9]]) { const l = $(id); l.setAttribute('fill', lc); l.setAttribute('width', 110 * ledK); l.setAttribute('x', 115 - 55 * ledK); l.setAttribute('opacity', smooth(ledK * 4) * o); }
+  reader.ex += (clamp(press ? card.x / 40 + tilt.x * 2 : tilt.x * 3, -4, 4) - reader.ex) * e; reader.ey += (lerp(0, 3, near) - reader.ey) * e; face(near);
+  const q1 = now - reader.shake, q2 = now - reader.hop; $('rbody').setAttribute('transform', `translate(${q1 < .5 ? sin(q1 * 38) * 6 * (1 - q1 / .5) : 0} ${q2 < .45 ? -sin(q2 / .45 * PI) * 7 : 0})`);
+
+  // Effects layer
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, fx.width, fx.height); g.setTransform(S * D, 0, 0, S * D, OX * D, OY * D);
+  waves = waves.filter(w => now - w.t < 1.1); for (const w of waves) for (let i = 0; i < 2; i++) { const k = (now - w.t - i * .13) / .8; if (k > 0 && k < 1) { const o = 1 - (1 - k) ** 3; g.strokeStyle = w.no ? '#e5382c' : '#fff'; g.globalAlpha = (1 - k) * .8; g.lineWidth = 3 * (1 - k) + .5; g.beginPath(); g.roundRect(-115 - o * 40, 16 - o * 34, 230 + o * 80, 130 + o * 68, 32 + o * 30); g.stroke(); } }
+  const h = (now - 2.6) % 3.2; if (!used && !press && h > 0 && h < 1.7 && !calm) { const k = h / 1.7; g.globalAlpha = sin(k * PI) * .85; g.strokeStyle = '#fff'; g.lineWidth = 2.500; g.beginPath(); g.arc(-46, 352, 17, 0, TAU); g.globalAlpha *= .35; g.stroke(); g.globalAlpha = sin(k * PI) * .95; g.beginPath(); g.arc(-46, 352, 17, -PI / 2, -PI / 2 + TAU * smooth(k * 1.150)); g.stroke(); g.fillStyle = '#ffffff55'; g.beginPath(); g.arc(-46, 352, 11, 0, TAU); g.fill(); }
+  if (cold > .5 && !calm && random() < dt * 17 * cold) { const z = random(); motes.push({ x: rnd(-innerWidth / 2 / S, innerWidth / 2 / S), y: -OY / S - 12, vx: rnd(-12, 12), vy: lerp(22, 74, z), t: now, l: 16, r: lerp(1.200, 3, z) * (z > .95 ? 3 : 1), g: 0, snow: 1, soft: z > .95, al: z > .95 ? .4 : lerp(.5, .95, z) }); }
+  motes = motes.filter(m => now - m.t < m.l && m.y < 900);
+  for (const m of motes) {
+    m.vy += m.g * dt; if (m.petal) { m.vy *= 1 - 1.300 * dt; m.a += m.w * dt; } m.x += (m.vx + (m.snow || m.petal ? sin(now * 1.500 + m.r * 9) * 14 : 0)) * dt; m.y += m.vy * dt; if (m.snow && cold < .5) m.l -= dt * 14;
+    g.globalAlpha = clamp((m.l - now + m.t) * 2.500, 0, m.al || .95); if (m.petal) { g.save(); g.translate(m.x, m.y); g.rotate(m.a); g.scale(m.r * cos(now * 2.200 + m.r * 50), m.r); g.fillStyle = m.petal; g.fill(PETAL); g.restore(); } else if (m.soft) g.drawImage(WHITE, m.x - m.r * 1.600, m.y - m.r * 1.600, m.r * 3.200, m.r * 3.200); else { g.fillStyle = '#fff'; g.beginPath(); g.arc(m.x, m.y, m.r, 0, TAU); g.fill(); }
+  }
+  g.globalAlpha = 1; shards = shards.filter(s => s.y < 900);
+  for (const s of shards) { // each piece tumbles in depth, shows its thickness and glints as it turns
+    s.vy += 1050 * dt; s.x += s.vx * dt; s.y += s.vy * dt; s.r += s.vr * dt; s.f += s.vf * dt; const sq = cos(s.f), glint = pow8(abs(cos(s.f - .7)));
+    const path = (ox, oy) => { g.beginPath(); s.poly.forEach((q, i) => g[i ? 'lineTo' : 'moveTo'](q[0] + ox, q[1] + oy)); g.closePath(); };
+    g.save(); g.translate(s.x, s.y); g.scale(s.z, s.z); g.rotate(s.r); g.scale(abs(sq) < .08 ? .08 : sq, 1); path(sin(s.f) * 5, 1.500); g.fillStyle = 'rgba(120,170,205,.55)'; g.fill();
+    path(0, 0); g.save(); g.clip(); g.fillStyle = 'rgba(214,235,248,.38)'; g.fillRect(-250, -250, 500, 500); g.drawImage(s.snap, -s.c[0] - M, -s.c[1] - M, TW, TH); g.fillStyle = `rgba(255,255,255,${glint * .6})`; g.fillRect(-250, -250, 500, 500); g.restore(); g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = .8; g.stroke(); g.restore(); }
+  requestAnimationFrame(tick);
+}
+const pow8 = v => (v *= v, v *= v, v * v);
+function start() { paint(); initGL(); size(); new ResizeObserver(size).observe($('fit')); upload('F', foil); paintIce(0); $('what').textContent = SHOP[0][0]; $('cost').textContent = rs(SHOP[0][1]); buttons(); say(HINT()); requestAnimationFrame(t => { last = t; tick(t); }); }
+Promise.race([Promise.all(['500 14px Urbanist', '600 25px Urbanist'].map(f => document.fonts.load(f))), new Promise(r => setTimeout(r, 1500))]).then(start, start);
+}
+</script></body></html>
